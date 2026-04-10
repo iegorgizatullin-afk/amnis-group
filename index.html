@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Амнис-Групп — Управляющая компания ООО «ГлавБашСтрой»</title>
+    <style>
+        :root {
+            --gbs-green: #005b2c; 
+            --bg-light: #f4f7f5;
+            --white: #ffffff;
+            --black: #000000;
+        }
+
+        body { 
+            margin: 0; font-family: 'Segoe UI', Arial, sans-serif; 
+            background-color: var(--bg-light); color: var(--black);
+            display: flex; flex-direction: column; min-height: 100vh;
+        }
+
+        header { 
+            background-color: var(--white); padding: 15px 50px; 
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 1000;
+        }
+        .logo-block { display: flex; align-items: center; cursor: pointer; }
+        .logo-img { height: 65px; width: auto; margin-right: 20px; }
+        .group-name { font-size: 20px; font-weight: 800; color: var(--black); text-transform: uppercase; border-left: 2px solid #ddd; padding-left: 20px; }
+        
+        .nav-links { display: flex; gap: 25px; }
+        .nav-link { text-decoration: none; color: var(--black); font-weight: 700; font-size: 13px; text-transform: uppercase; cursor: pointer; }
+
+        .page-section { display: none; padding: 70px 20px; flex: 1; text-align: center; }
+        .page-section.active { display: block; animation: fadeIn 0.5s ease-out; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .btn-base { 
+            background-color: var(--gbs-green); color: var(--white); 
+            padding: 16px 45px; border-radius: 50px; text-decoration: none; 
+            font-weight: 800; border: none; cursor: pointer; transition: 0.3s; 
+            display: inline-block; text-transform: uppercase; font-size: 13px;
+        }
+        .btn-base:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* СЕТКА ПРОДУКЦИИ */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); 
+            gap: 30px; margin-top: 50px; 
+        }
+        .card { 
+            background: white; padding: 45px; border-radius: 15px; 
+            text-align: left; border-left: 8px solid var(--gbs-green); 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05); 
+        }
+        .card h3 { font-size: 26px; margin-top: 0; margin-bottom: 20px; }
+        .card p { font-size: 18px; line-height: 1.6; margin-bottom: 15px; }
+        .card ul { padding-left: 20px; font-size: 17px; line-height: 1.8; }
+
+        .info-card { background: var(--white); border-radius: 12px; padding: 60px; text-align: left; max-width: 900px; margin: 0 auto; box-shadow: 0 15px 40px rgba(0,0,0,0.06); }
+        .info-row { display: flex; padding: 25px 0; border-bottom: 1px solid #eee; align-items: baseline; }
+        .label { width: 220px; font-weight: 800; color: var(--black); font-size: 22px; }
+        .value { flex: 1; font-size: 22px; color: var(--black); font-weight: 500; }
+        .value a { color: var(--black); text-decoration: none; }
+
+        footer { background: var(--gbs-green); color: var(--white); padding: 30px; text-align: center; font-size: 14px; margin-top: auto; }
+    </style>
+</head>
+ <body>
+
+<header>
+    <div class="logo-block" onclick="showPage('home')">
+        <img src="gbs_logo.jpg" alt="ГлавБашСтрой" class="logo-img">
+        <div class="group-name">АМНИС-ГРУПП</div>
+    </div>
+    <nav class="nav-links">
+        <span class="nav-link" onclick="showPage('home')">О компании</span>
+        <span class="nav-link" onclick="showPage('products')">Производство</span>
+        <span class="nav-link" onclick="showPage('contacts')">Контакты</span>
+    </nav>
+</header>
+
+<section id="home" class="page-section active">
+    <div class="container">
+        <h1 style="font-size: 42px; margin-bottom: 30px;">Управляющая компания «АМНИС-ГРУПП»</h1>
+        <p style="line-height: 2; text-align: justify; margin-bottom: 50px; font-size: 21px;">
+            Мы осуществляем стратегическое управление <b>ООО «ГлавБашСтрой»</b> — крупнейшим заводом по выпуску строительных материалов в РБ, и торговым домом <b>ОАО «Строй-Планета»</b>. Наша специализация — комплексное обеспечение строительного рынка газобетоном автоклавного твердения и высококачественными элементами благоустройства.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 20px;">
+            <button class="btn-base" onclick="showPage('products')">Продукция и мощности</button>
+            <button class="btn-base" onclick="showPage('contacts')">Контакты и данные</button>
+        </div>
+    </div>
+</section>
+
+<section id="products" class="page-section">
+    <div class="container">
+        <h1 style="font-size: 38px; margin-bottom: 10px;">Промышленный потенциал группы</h1>
+        <p style="font-size: 20px; color: #555;">Крупнейшее производство в Республике Башкортостан</p>
+        
+        <div class="grid">
+            <div class="card">
+                <h3>Газобетонные блоки ГБС</h3>
+                <p>Высокотехнологичный стеновой материал автоклавного твердения для капитального строительства:</p>
+                <ul>
+                    <li>Идеальная геометрия блоков</li>
+                    <li>Высокие показатели энергосбережения</li>
+                    <li>Производственная мощность мирового уровня</li>
+                    <li>Соответствие ГОСТ 31360-2007</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>Элементы благоустройства</h3>
+                <p>Продукция для реализации федеральных программ «Комфортная городская среда»:</p>
+                <ul>
+                    <li>Тротуарная плитка (вибропрессованная)</li>
+                    <li>Бордюр дорожный и магистральный</li>
+                    <li>Садовые поребрики и системы водоотвода</li>
+                    <li>Широкая цветовая гамма и формы</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Комплексное снабжение</h3>
+                <p>Торговый дом ОАО «Строй-Планета» обеспечивает полное сопровождение строительных объектов:</p>
+                <ul>
+                    <li>Крупно-оптовые поставки напрямую с завода</li>
+                    <li>Минимальная себестоимость за счет отсутствия посредников</li>
+                    <li>Собственный парк спецтехники для доставки</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Преимущества для региона</h3>
+                <p>Локализация производства позволяет полноценно приступать к масштабным застройкам:</p>
+                <ul>
+                    <li>Независимость от поставок из других регионов</li>
+                    <li>Отсутствие простоев в строительном цикле</li>
+                    <li>Слаженный график отгрузки целых кварталов</li>
+                    <li>Поддержка программы энергосбережения в ЖКХ</li>
+                </ul>
+            </div>
+        </div>
+        
+        <button class="btn-base" style="margin-top: 60px;" onclick="showPage('home')">На главную</button>
+    </div>
+</section>
+
+<section id="contacts" class="page-section">
+    <div class="container">
+        <h1 style="font-size: 36px; margin-bottom: 40px;">Связь с нами</h1>
+        <div class="info-card">
+            <div class="info-row">
+                <div class="label">Адрес:</div>
+                <div class="value">РБ, Уфимский район, с. Чесноковка, ул. Карьерная, д. 2 А</div>
+            </div>
+            <div class="info-row">
+                <div class="label">Телефон:</div>
+                <div class="value"><a href="tel:83472936407">8 (347) 293-64-07</a></div>
+            </div>
+            <div class="info-row">
+                <div class="label">Email:</div>
+                <div class="value"><a href="mailto:info@oao-gbs.ru">info@oao-gbs.ru</a></div>
+            </div>
+            <div class="info-row">
+                <div class="label">УК для:</div>
+                <div class="value">ООО «ГлавБашСтрой», ОАО «Строй-Планета»</div>
+            </div>
+        </div>
+        <button class="btn-base" style="margin-top: 60px;" onclick="showPage('home')">На главную</button>
+    </div>
+</section>
+
+<footer>
+    © 2026 ООО «АМНИС-ГРУПП» — Управляющая компания промышленной группы.
+</footer>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo(0,0);
+    }
+</script>
+
+</body>
+</html>
